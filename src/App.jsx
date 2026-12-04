@@ -1,0 +1,72 @@
+import { useState, useEffect } from 'react';
+import WeatherCard from './components/WeatherCard';
+import './App.css';
+
+function App() {
+  const [city, setCity] = useState('Toronto');
+  const [searchInput, setSearchInput] = useState('');
+  const [weather, setWeather] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  const apiKey = import.meta.env.weather_app_api;
+
+  useEffect(() => {
+    const fetchWeather = async () => {
+      try {
+        setLoading(true);
+        setError(null);
+        const response = await fetch(
+          `https://openweathermap.org{encodeURIComponent(city)}&units=metric&appid=${apiKey}`
+        );
+
+        if (!response.ok) {
+          throw new Error('City not found. Please check the spelling and try again.');
+        }
+
+        const data = await response.json();
+        setWeather(data);
+      } catch (err) {
+        setError(err.message);
+        setWeather(null);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchWeather();
+  }, [city, apiKey]);
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+    if (searchInput.trim()) {
+      setCity(searchInput.trim());
+      setSearchInput('');
+    }
+  };
+
+  return (
+    <div className="app-container">
+      <h1 className="app-title">Weather Forecast</h1>
+
+      <form onSubmit={handleSearch} className="search-form">
+        <input
+          type="text"
+          placeholder="Enter city name (e.g., Toronto, London, Tokyo)..."
+          value={searchInput}
+          onChange={(e) => setSearchInput(e.target.value)}
+          className="search-input"
+        />
+        <button type="submit" className="search-btn">
+          Search
+        </button>
+      </form>
+
+      {loading && <p className="status-msg">Loading weather data...</p>}
+      {error && <p className="error-msg">{error}</p>}
+      {!loading && !error && <WeatherCard weather={weather} />}
+    </div>
+  );
+}
+
+export default App;
