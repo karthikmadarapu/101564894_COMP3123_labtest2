@@ -1,70 +1,72 @@
-# Getting Started with Create React App
+# Weather Forecast App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+COMP3123 Lab Test 2: a React app that shows the current weather for any city, using the [OpenWeatherMap](https://openweathermap.org/) API.
 
-## Available Scripts
+When the app opens it shows the weather for Toronto. Search for another city to see its temperature, conditions, how warm it feels, humidity and wind.
 
-In the project directory, you can run:
+Built with React 19 and Vite.
 
-### `npm start`
+## Prerequisites
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- [Node.js](https://nodejs.org/) 20.19 or later (or 22.12 or later), which includes npm
+- A free OpenWeatherMap API key: sign up at [openweathermap.org](https://home.openweathermap.org/users/sign_up) and copy your key from the **API keys** page
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+> A new API key can take up to a few hours to start working. Until then, the API rejects requests with a 401 error.
 
-### `npm test`
+## Installation
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+1. Clone the repository and go into the project folder:
 
-### `npm run build`
+   ```bash
+   git clone <repository-url>
+   cd 101564894_comp3123_labtest2
+   ```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+2. Install the dependencies:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+   ```bash
+   npm install
+   ```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+3. Create a file named `.env` in the project root and add your API key:
 
-### `npm run eject`
+   ```
+   VITE_WEATHER_API_KEY=your_api_key_here
+   ```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+   The variable name must start with `VITE_`, or Vite won't pass it to the app. `.env` is listed in `.gitignore`, so your key won't be committed.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Running the app
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Start the development server:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+npm run dev
+```
 
-## Learn More
+Then open the address shown in the terminal (usually [http://localhost:5173](http://localhost:5173)).
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+If you change `.env` while the server is running, stop it with `Ctrl+C` and run `npm run dev` again. Vite only reads `.env` at startup.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Other scripts
 
-### Code Splitting
+| Command           | What it does                                               |
+| ----------------- | ---------------------------------------------------------- |
+| `npm run build`   | Builds an optimized production version into `dist/`        |
+| `npm run preview` | Serves the production build locally so you can check it    |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Project structure
 
-### Analyzing the Bundle Size
+```
+src/
+├── App.jsx                  # Search form, fetches weather data from the API
+├── App.css                  # App styles
+├── main.jsx                 # Entry point
+└── components/
+    └── WeatherCard.jsx      # Shows the weather details for a city
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Troubleshooting
 
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- **"City not found" for every search:** your API key is probably missing, wrong or not active yet. Check `.env`, restart the dev server, and look at the request's status code in the browser's **Network** tab (a 401 status code means a problem with the key).
+- **CORS error in the console:** the request URL is probably wrong. Requests must go to `https://api.openweathermap.org/data/2.5/weather`, not to `openweathermap.org`.
