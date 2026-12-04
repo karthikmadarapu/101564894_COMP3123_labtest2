@@ -3,7 +3,7 @@ function WeatherCard({ weather }) {
 
   const { name, sys, main, weather: conditions, wind } = weather;
   const iconCode = conditions[0]?.icon;
-  const iconUrl = `https://openweathermap.org{iconCode}@2x.png`;
+  const iconUrl = `https://openweathermap.org/img/wn/${iconCode}@2x.png`;
 
   const today = new Date().toLocaleDateString('en-US', {
     weekday: 'long',

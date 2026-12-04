@@ -9,16 +9,17 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  const apiKey = import.meta.env.weather_app_api;
+  const apiKey = import.meta.env.VITE_WEATHER_API_KEY;
 
   useEffect(() => {
     const fetchWeather = async () => {
       try {
         setLoading(true);
         setError(null);
-        const response = await fetch(
-          `https://openweathermap.org{encodeURIComponent(city)}&units=metric&appid=${apiKey}`
-        );
+         const url = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&units=metric&appid=${apiKey}`;
+         const response = await fetch(url);
+
+
 
         if (!response.ok) {
           throw new Error('City not found. Please check the spelling and try again.');
